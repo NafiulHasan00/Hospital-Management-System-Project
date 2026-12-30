@@ -1,0 +1,339 @@
+/* ===========================================================
+   Hospital PMS - one stylesheet for every page.
+     1. tokens      2. layout     3. top bar
+     4. panels      5. messages   6. forms
+     7. tables      8. badges and tiles
+     9. small extras
+   =========================================================== */
+
+/* ---------- 1. tokens ---------- */
+
+:root {
+    --ink:    #1d2733;
+    --muted:  #6b7785;
+    --line:   #dfe4ea;
+    --accent: #0d6b5f;
+    --warn:   #8a5b00;
+    --bad:    #b3261e;
+    --paper:  #ffffff;
+    --page:   #f4f6f8;
+    --width:  940px;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- 2. layout ---------- */
+
+body {
+    margin: 0;
+    padding-bottom: 48px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--page);
+}
+
+main, footer {
+    max-width: var(--width);
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+main { padding-top: 26px; }
+
+h1 { margin: 0 0 4px; font-size: 24px; }
+
+h2 {
+    margin: 0 0 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+}
+
+p { margin: 0 0 12px; }
+
+.hint {
+    margin-bottom: 22px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+section .hint:last-child,
+section p:last-child { margin-bottom: 0; }
+
+.grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: start;
+}
+
+.grid section { margin-bottom: 0; }
+
+footer {
+    margin-top: 32px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- 3. top bar ---------- */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 12px 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+nav .brand {
+    margin-right: 10px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* an auto margin keeps these on the right without forcing a line break */
+nav .right {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+}
+
+nav .who { color: var(--muted); }
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+nav a:hover { color: var(--accent); }
+
+nav a.here {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ---------- 4. panels ---------- */
+
+.card, section, .hero {
+    margin-bottom: 16px;
+    padding: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.hero {
+    padding: 28px;
+    text-align: center;
+}
+
+.hero p:last-child { margin: 18px 0 0; }
+
+/* ---------- 5. messages ---------- */
+
+.note {
+    margin-bottom: 18px;
+    padding: 13px 16px;
+    font-size: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.note.good { border-left: 4px solid var(--accent); }
+.note.bad  { border-left: 4px solid var(--bad); color: var(--bad); }
+.note p    { margin: 12px 0 0; }
+
+/* ---------- 6. forms ---------- */
+
+label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px 10px;
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* a whole form on one line: the new-visit and add-item rows */
+form.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+form.row label {
+    flex: 1 1 130px;
+    margin-bottom: 0;
+}
+
+/* a form living inside a table cell */
+form.inline {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+}
+
+input.date { width: 140px; margin-top: 0; padding: 4px 6px; }
+
+input.tiny {
+    display: inline-block;
+    width: 66px;
+    margin-top: 0;
+    padding: 4px 6px;
+}
+
+button, .button {
+    display: inline-block;
+    padding: 9px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button.plain, .button.plain {
+    color: var(--accent);
+    background: var(--paper);
+}
+
+button.small, .button.small {
+    padding: 4px 10px;
+    font-size: 13px;
+}
+
+/* ---------- 7. tables ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 8px 4px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+td:last-child, th:last-child { text-align: right; }
+
+tr:last-child td, tr:last-child th { border-bottom: none; }
+
+tr.total th, tr.total td {
+    border-top: 2px solid var(--line);
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* ---------- 8. badges and tiles ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #e6ecf0;
+    border-radius: 20px;
+}
+
+.badge.ok   { color: var(--accent); background: #e3f1ec; }
+.badge.warn { color: var(--warn);   background: #fdf0d9; }
+.badge.busy { color: var(--bad);    background: #fbe4e2; }
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.stat {
+    flex: 1 1 90px;
+    padding: 12px;
+    text-align: center;
+    background: var(--page);
+    border-radius: 8px;
+}
+
+.stat .figure {
+    display: block;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+}
+
+.stat .label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ---------- 9. small extras ---------- */
+
+[hidden] { display: none !important; }
+
+.wide td:last-child, .wide th:last-child { text-align: left; }
+
+.wide { overflow-x: auto; }
+.wide th, .wide td { padding-right: 16px; white-space: nowrap; }
+
+.small-text { color: var(--muted); font-size: 12px; }
+
+.timetable td { vertical-align: top; }
+
+.stages { margin-bottom: 18px; }
+.stages .badge { margin-right: 4px; }
+
+table + form.row { margin-top: 16px; }
+
+/* the discharge report on paper */
+@media print {
+    nav, footer, .no-print { display: none; }
+    body { background: #fff; }
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 640px) {
+    nav .who { display: none; }
+    main { padding-top: 20px; }
+    .hero { padding: 22px 18px; }
+}
