@@ -126,7 +126,7 @@ CREATE TABLE IF NOT EXISTS appointment (
 
 
 -- ===========================================================
---  MEMBER 3  |  FEATURE 7: beds, medicines, equipment
+--  MEMBER 2  |  FEATURE 7: beds, medicines, equipment
 -- ===========================================================
 
 CREATE TABLE IF NOT EXISTS bed_rate (
@@ -245,7 +245,7 @@ CREATE TABLE IF NOT EXISTS diseases (
 
 
 -- ===========================================================
---  MEMBER 1  |  FEATURE 3: lab tests and prescriptions
+--  MEMBER 3  |  FEATURE 3: lab tests and prescriptions
 --  The discounted price is copied in when ordered, so a later
 --  price change does not alter an old bill.
 -- ===========================================================
@@ -281,7 +281,7 @@ CREATE TABLE IF NOT EXISTS prescription (
 
 
 -- ===========================================================
---  MEMBER 2  |  FEATURE 6: ambulances
+--  MEMBER 1  |  FEATURE 6: ambulances
 -- ===========================================================
 
 CREATE TABLE IF NOT EXISTS ambulance (
@@ -320,7 +320,7 @@ CREATE TABLE IF NOT EXISTS ambulance_request (
 
 
 -- ===========================================================
---  MEMBER 2  |  FEATURE 4: the bill
+--  MEMBER 3  |  FEATURE 4: the bill
 -- ===========================================================
 
 CREATE TABLE IF NOT EXISTS bill (
@@ -342,7 +342,7 @@ CREATE TABLE IF NOT EXISTS bill (
 
 
 -- ===========================================================
---  MEMBER 2  |  FEATURE 5: payments and discharge report
+--  MEMBER 3  |  FEATURE 5: payments and discharge report
 -- ===========================================================
 
 -- made-up cards for the demonstration, never real ones
@@ -384,7 +384,7 @@ CREATE TABLE IF NOT EXISTS report (
 
 
 -- ===========================================================
---  MEMBER 3  |  FEATURE 9: feedback and complaints
+--  MEMBER 2  |  FEATURE 9: feedback and complaints
 -- ===========================================================
 
 CREATE TABLE IF NOT EXISTS complaint (
