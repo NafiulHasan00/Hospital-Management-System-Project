@@ -173,8 +173,8 @@ CREATE TABLE IF NOT EXISTS equipment (
 
 -- ===========================================================
 --  THE VISIT (Doc_Consults_Patients): the centre of the system
---  Member 1 Feature 3 (stages), Member 2 Feature 6 (severity),
---  Member 3 Feature 8 (beds and emergencies)
+--  Member 3 Feature 3 (stages), Member 1 Feature 6 (severity),
+--  Member 2 Feature 8 (beds and emergencies)
 --
 --  current_stage = how far the treatment has got
 --  status        = where the patient is right now
