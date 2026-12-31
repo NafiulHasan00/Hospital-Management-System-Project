@@ -52,7 +52,7 @@ Demo cards for payment: `DEMO-1111-0001` and `DEMO-2222-0002`, password `demo123
 | 6. Severity score and ambulances | visit, ambulance_request, ambulances |
 | 7. Inventory | medicines, equipment, beds, ambulances |
 | 8. Beds and emergencies | beds, emergencies, arrival, patient_edit |
-| 9. Feedback and complaints | complaints |
+| 9. Feedback and complaints | complaints, dashboard |
 
 ## Main rules
 
@@ -64,6 +64,7 @@ Demo cards for payment: `DEMO-1111-0001` and `DEMO-2222-0002`, password `demo123
 - The discharge report is held back until the bill is fully paid.
 - Expired medicine cannot be prescribed, and stock cannot go below zero.
 - An ambulance serves one request at a time. Other requests are queued.
+- A complaint can name an appointment number, a visit number or "others". The number is optional and is not checked when sending. Staff see a note if it is not in the patient's records.
 - A complaint goes from Pending to Under Review, then to Resolved or Rejected, and only the assigned staff member can answer it.
 
 ## Database

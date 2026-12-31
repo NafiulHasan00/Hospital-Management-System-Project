@@ -29,6 +29,13 @@ if (!$db->query("SHOW DATABASES LIKE 'hospital_pms'")->fetch()) {
 }
 $db->exec('USE hospital_pms');
 
+// A database made before complaints had a reference: add the two columns once
+if (!$db->query("SHOW COLUMNS FROM complaint LIKE 'reference_no'")->fetch()) {
+    $db->exec("ALTER TABLE complaint
+                 ADD about ENUM('appointment','visit','others') NOT NULL DEFAULT 'others' AFTER kind,
+                 ADD reference_no VARCHAR(20) AFTER about");
+}
+
 // Runs one SQL statement. The ? marks are filled from $values, so
 // text typed by a user can never become part of the SQL itself.
 function run($sql, $values = [])

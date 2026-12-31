@@ -157,9 +157,10 @@ require 'header.php';
         <p class="hint">None yet.</p>
     <?php else: ?>
         <table>
-            <tr><th>Date</th><th>Time</th><th>Doctor</th><th>Complaint</th><th>Status</th><th></th></tr>
+            <tr><th>No</th><th>Date</th><th>Time</th><th>Doctor</th><th>Complaint</th><th>Status</th><th></th></tr>
             <?php foreach ($mine as $row): ?>
                 <tr>
+                    <td><?= $row['appointment_id'] ?></td>
                     <td><?= e($row['appointment_date']) ?></td>
                     <td><?= SLOTS[$row['slot_number']] ?></td>
                     <td><?= e($row['doctor']) ?></td>

@@ -29,6 +29,7 @@
 --    ambulance_request.patient_name  Feature 6 asks for it
 --    ambulance_request.request_time  orders the ambulance queue
 --    complaint.kind                  feedback or complaint
+--    complaint.about, reference_no   which appointment or visit it is about
 --    payment.card_number             which demo card paid
 --    report.issue_date               when it was released
 --  Changed key
@@ -392,6 +393,8 @@ CREATE TABLE IF NOT EXISTS complaint (
     patient_id     INT NOT NULL,
     staff_id       INT,                                  -- who was asked to answer
     kind           ENUM('feedback','complaint') NOT NULL DEFAULT 'complaint',
+    about          ENUM('appointment','visit','others') NOT NULL DEFAULT 'others',
+    reference_no   VARCHAR(20),                          -- as typed by the patient. Not a foreign key: a wrong number is allowed
     description    TEXT NOT NULL,
     status         ENUM('pending','under_review','resolved','rejected') NOT NULL DEFAULT 'pending',
     submitted_date DATE NOT NULL DEFAULT (CURRENT_DATE),

@@ -88,7 +88,7 @@ require 'header.php';
             <p class="hint">No visits yet.</p>
         <?php else: ?>
             <table>
-                <tr><th>Visit</th><th><?= ucfirst($other) ?></th><th>Type</th><th>Severity</th><th>Care</th><th>Stage</th><?= $me['role'] === 'patient' ? '<th>Bill</th>' : '' ?></tr>
+                <tr><th>Visit</th><th><?= ucfirst($other) ?></th><th>Type</th><th>Severity</th><th>Care</th><th>Stage</th><?= $me['role'] === 'patient' ? '<th>Bill</th><th>Feedback</th>' : '' ?></tr>
                 <?php foreach ($rows as $row): ?>
                     <tr>
                         <td>
@@ -109,6 +109,7 @@ require 'header.php';
                                     <a class="button small plain" href="bill.php?visit=<?= $row['visit_id'] ?>">Bill and report</a>
                                 <?php endif; ?>
                             </td>
+                            <td><a class="button small plain" href="complaints.php?visit=<?= $row['visit_id'] ?>">Complain</a></td>
                         <?php endif; ?>
                     </tr>
                 <?php endforeach; ?>
